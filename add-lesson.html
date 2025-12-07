@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartEdu • Add Lesson</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 data-i18n="welcome-teacher">Welcome, Teacher</h3>
+                <button class="close-sidebar" id="closeSidebar" aria-label="Close sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-user nav-icon"></i>
+                    <span class="nav-label" data-i18n="teacher-profile">Profile</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-book nav-icon"></i>
+                    <span class="nav-label" data-i18n="manage-lessons">My Lessons</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-plus nav-icon"></i>
+                    <span class="nav-label" data-i18n="add-new-lesson">Add Lesson</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-tasks nav-icon"></i>
+                    <span class="nav-label" data-i18n="assignments">Assignments</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-search nav-icon"></i>
+                    <span class="nav-label" data-i18n="search">Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users nav-icon"></i>
+                    <span class="nav-label" data-i18n="students">Students</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-folder nav-icon"></i>
+                    <span class="nav-label" data-i18n="resources">Resources</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog nav-icon"></i>
+                    <span class="nav-label" data-i18n="settings">Settings</span>
+                </a>
+                <a href="#" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt nav-icon"></i>
+                    <span class="nav-label" data-i18n="logout">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title">
+                    <h1 data-i18n="add-new-lesson-title">Create New Lesson</h1>
+                    <p class="subtitle" data-i18n="create-manage-content">Build your lesson step by step</p>
+                </div>
+                <div class="header-controls">
+                    <select id="languageSelector" class="language-selector" title="Select language">
+                        <option value="en">EN</option>
+                        <option value="ar">AR</option>
+                        <option value="fr">FR</option>
+                    </select>
+                    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                        <i class="fas fa-moon theme-icon dark-icon"></i>
+                        <i class="fas fa-sun theme-icon light-icon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Form container -->
+            <div class="form-container animate__animated animate__fadeIn">
+                <form id="lessonForm" class="lesson-form">
+                    <!-- Info Box -->
+                    <div class="info-box animate__animated animate__fadeInUp">
+                        <div class="info-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 data-i18n="lesson-info">Quick Tips</h3>
+                            <p data-i18n="tip1">• Keep titles clear and descriptive</p>
+                            <p data-i18n="tip2">• Use multimedia to engage students</p>
+                            <p data-i18n="tip3">• Add practical examples</p>
+                        </div>
+                    </div>
+
+                    <!-- Lesson Title -->
+                    <div class="form-group animate__animated">
+                        <label for="lessonTitle" class="required" data-i18n="lesson-title">
+                            <i class="far fa-edit"></i> Lesson Title
+                        </label>
+                        <input type="text" id="lessonTitle" data-i18n-placeholder="enter-title"
+                            placeholder="What will students learn?" class="form-input" required>
+                    </div>
+
+                    <!-- Class Level -->
+                    <div class="form-group animate__animated">
+                        <label for="classLevel" class="required" data-i18n="class-level">
+                            <i class="fas fa-graduation-cap"></i> Grade Level
+                        </label>
+                        <select id="classLevel" class="form-select" required>
+                            <option value="" data-i18n="select-class">-- Select grade --</option>
+                            <option value="primary" data-i18n="primary">Elementary (K-5)</option>
+                            <option value="middle" data-i18n="middle">Middle School (6-8)</option>
+                            <option value="secondary" data-i18n="secondary">High School (9-12)</option>
+                            <option value="university" data-i18n="university">College/University</option>
+                        </select>
+                    </div>
+
+                    <!-- Lesson Content -->
+                    <div class="form-group animate__animated">
+                        <label for="lessonContent" class="required" data-i18n="lesson-content">
+                            <i class="fas fa-align-left"></i> Lesson Content
+                        </label>
+                        <textarea id="lessonContent" class="form-textarea" rows="8"
+                            data-i18n-placeholder="enter-content" placeholder="Start writing your lesson here..."
+                            required></textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span> <span data-i18n="characters">characters</span>
+                        </div>
+                    </div>
+
+                    <!-- YouTube Video Link -->
+                    <div class="form-group animate__animated">
+                        <label for="videoLink" data-i18n="youtube-link">
+                            <i class="fab fa-youtube"></i> Video Link (Optional)
+                        </label>
+                        <input type="url" id="videoLink" placeholder="Paste YouTube, Vimeo, or other video URL"
+                            class="form-input">
+                        <small class="form-hint" data-i18n="youtube-hint">Video will be embedded directly in the
+                            lesson</small>
+                    </div>
+
+                    <!-- File Attachments -->
+                    <div class="form-group animate__animated">
+                        <label for="fileAttachment" data-i18n="attachments">
+                            <i class="fas fa-paperclip"></i> Attachments
+                        </label>
+                        <div class="file-upload" id="fileUploadArea">
+                            <input type="file" id="fileAttachment" multiple class="file-input">
+                            <div class="file-upload-area">
+                                <i class="fas fa-cloud-upload-alt file-icon"></i>
+                                <div class="upload-text">
+                                    <p class="no-file-chosen" id="fileLabel" data-i18n="no-files">Drag & drop files here
+                                    </p>
+                                    <p class="upload-sub" data-i18n="upload-sub">or click to browse</p>
+                                </div>
+                                <button type="button" class="file-btn" id="fileBrowse" data-i18n="choose-files">Choose
+                                    Files</button>
+                            </div>
+                            <div id="filePreview" class="file-preview"></div>
+                            <small class="form-hint" data-i18n="supported-files">Supports PDF, DOC, PPT, XLS up to 25MB
+                                each</small>
+                        </div>
+                    </div>
+
+                    <!-- Lesson Type -->
+                    <div class="form-group animate__animated">
+                        <label class="required" data-i18n="lesson-type">
+                            <i class="fas fa-eye"></i> Visibility
+                        </label>
+                        <div class="radio-group modern-radio">
+                            <label class="radio-label">
+                                <input type="radio" name="lessonType" value="public" checked>
+                                <span class="radio-custom"></span>
+                                <div class="radio-content">
+                                    <div class="radio-icon">
+                                        <i class="fas fa-globe-americas"></i>
+                                    </div>
+                                    <div>
+                                        <span class="radio-title" data-i18n="public-lesson">Public</span>
+                                        <span class="radio-desc" data-i18n="public-desc">Visible to all students</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="lessonType" value="restricted">
+                                <span class="radio-custom"></span>
+                                <div class="radio-content">
+                                    <div class="radio-icon">
+                                        <i class="fas fa-user-friends"></i>
+                                    </div>
+                                    <div>
+                                        <span class="radio-title" data-i18n="restricted-lesson">Restricted</span>
+                                        <span class="radio-desc" data-i18n="restricted-desc">Select students only</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="lessonType" value="private">
+                                <span class="radio-custom"></span>
+                                <div class="radio-content">
+                                    <div class="radio-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <div>
+                                        <span class="radio-title" data-i18n="private-lesson">Private</span>
+                                        <span class="radio-desc" data-i18n="private-desc">Instructors only</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="form-group animate__animated">
+                        <label><i class="fas fa-sliders-h"></i> <span data-i18n="options-label">Additional
+                                Options</span></label>
+                        <div class="options-grid">
+                            <label class="checkbox-label modern-checkbox">
+                                <input type="checkbox" id="allowComments">
+                                <span class="checkmark"></span>
+                                <span data-i18n="option-comments">Allow student comments</span>
+                            </label>
+                            <label class="checkbox-label modern-checkbox">
+                                <input type="checkbox" id="enableDownloads">
+                                <span class="checkmark"></span>
+                                <span data-i18n="option-downloads">Enable file downloads</span>
+                            </label>
+                            <label class="checkbox-label modern-checkbox">
+                                <input type="checkbox" id="scheduleLesson">
+                                <span class="checkmark"></span>
+                                <span data-i18n="option-schedule">Schedule publication</span>
+                            </label>
+                            <label class="checkbox-label modern-checkbox">
+                                <input type="checkbox" id="addQuiz">
+                                <span class="checkmark"></span>
+                                <span data-i18n="option-quiz">Add practice quiz</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Important Note -->
+                    <div class="warning-box animate__animated">
+                        <i class="fas fa-exclamation-circle warning-icon"></i>
+                        <div class="warning-content">
+                            <p data-i18n="draft-warning">⚠️ This is a draft. Review before publishing to students.</p>
+                            <label class="checkbox-label modern-checkbox">
+                                <input type="checkbox" id="confirmPublish" required>
+                                <span class="checkmark"></span>
+                                <span data-i18n="confirm-ready">✅ I confirm this lesson is ready</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions animate__animated">
+                        <button type="button" class="btn btn-outline" id="saveDraftBtn">
+                            <i class="far fa-save"></i> <span data-i18n="save-draft">Save Draft</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="previewBtn">
+                            <i class="far fa-eye"></i> <span data-i18n="preview-lesson">Preview</span>
+                        </button>
+                        <button type="button" class="btn btn-cancel" id="cancelBtn">
+                            <i class="fas fa-times"></i> <span data-i18n="cancel-btn">Cancel</span>
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fas fa-rocket"></i> <span data-i18n="save-lesson">Publish Lesson</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
